@@ -59,6 +59,12 @@ cta: true
 
 若目標是夜市長期擺攤，需向各縣市攤販管理主管機關（通常是縣市政府建管處或商業發展處）申請**攤販許可證**，部分地區需排隊候補，等待時間可長達數月。費用與行動支付帳戶（LINE Pay、街口支付）建議在開攤前 2–3 週申請，審核需要時間。
 
+<div class="guide-cta" style="background:#FDF6EE;border-left:4px solid #D97443;border-radius:8px;padding:20px 24px;margin:32px 0;">
+<p style="margin:0 0 12px;font-weight:700;color:#4A3525;">想少踩坑？免費領《市集擺攤新手避坑 30 頁指南》</p>
+<a href="/#newsletter" style="display:inline-block;background:#D97443;color:#fff;font-weight:700;padding:12px 24px;border-radius:8px;text-decoration:none;">免費領取指南 →</a>
+<p style="margin:12px 0 0;font-size:0.95em;">也可以 <a href="https://lin.ee/NHoDnkF" target="_blank" rel="noopener" style="color:#06C755;font-weight:700;">加 LINE 領取</a></p>
+</div>
+
 ---
 
 ## 3. 市集攤商報名：台灣完整資源清單
@@ -184,16 +190,13 @@ A：新手基本設備包含折疊桌（NT$500–1,200）、遮陽棚（NT$1,500
 
 ---
 
-<div class="cta-box" style="background:#fff8f0; border-left: 4px solid #ff6b35; padding: 24px; margin-top: 32px; border-radius: 4px;">
-
-### 想學完整的市集擺攤系統？
-
-Ryan 將他的 5 大成功步驟濃縮成一套課程：**釐清客群 → 定價規劃 → 市集類型評估 → 攤位設計與互動 → 設定目標用數據檢視**。
-
-超過 50 位學員跟著這套方法，從零開始到第一攤成功出攤。
-
-**[立即加入課程 → NT$1,380](https://www.pressplay.cc/link/C467946C)**
-
-*PressPlay Academy 線上課程，終身觀看，隨時複習*
-
+<div class="cta-box">
+<h3 style="color:#fff;margin-top:0;">出攤前，先把坑避開</h3>
+<p>免費領《市集擺攤新手避坑 30 頁指南》，留 email 或加 LINE 都能拿到。</p>
+<a href="/#newsletter">免費領取指南 →</a>
+<p style="margin-top:12px;"><a href="https://lin.ee/NHoDnkF" target="_blank" rel="noopener" style="background:#06C755;">加 LINE 領取</a></p>
+<hr style="border:none;border-top:1px solid rgba(255,255,255,0.2);margin:28px 0 20px;">
+<p>想把成本、定價、攤位動線一次學會：</p>
+<p><strong style="color:#fff;">市集擺攤｜從零開始到銷售破萬</strong>（2.5 小時、5 份試算表）</p>
+<a href="https://www.pressplay.cc/project/F84147CAF5C8D337BE254B5D3DFB7C62/about?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=market-stall-guide-complete" target="_blank" rel="noopener">看課程介紹 →</a>
 </div>

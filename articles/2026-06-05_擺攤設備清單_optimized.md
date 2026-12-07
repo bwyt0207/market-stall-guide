@@ -96,6 +96,12 @@ cta: true
 - **四角配重**：台灣許多市集規定必須掛配重袋（通常每袋 5–10 公斤），沙袋或裝水的水桶都可以替代
 - **下雨緊急應對**：備一條大型防水布（塑膠布 NT$100 左右），可以快速覆蓋商品
 
+<div class="guide-cta" style="background:#FDF6EE;border-left:4px solid #D97443;border-radius:8px;padding:20px 24px;margin:32px 0;">
+<p style="margin:0 0 12px;font-weight:700;color:#4A3525;">想少踩坑？免費領《市集擺攤新手避坑 30 頁指南》</p>
+<a href="/#newsletter" style="display:inline-block;background:#D97443;color:#fff;font-weight:700;padding:12px 24px;border-radius:8px;text-decoration:none;">免費領取指南 →</a>
+<p style="margin:12px 0 0;font-size:0.95em;">也可以 <a href="https://lin.ee/NHoDnkF" target="_blank" rel="noopener" style="color:#06C755;font-weight:700;">加 LINE 領取</a></p>
+</div>
+
 ---
 
 ## 3. 折疊桌椅市集採購指南與展示道具
@@ -273,20 +279,13 @@ cta: true
 
 ---
 
-<div class="cta-box" style="background: #fff8e7; border-left: 4px solid #f5a623; padding: 24px; margin-top: 40px; border-radius: 8px;">
-
-### 想讓第一場市集就賣超過 NT$10,000？
-
-光靠設備清單還不夠。Ryan 在超過 30 場市集的實戰經驗中，整理出從「選品、定價、陳列、現場應對」的完整系統，超過 50 位學員親身驗證，其中多人第一場就達到單日破萬的成績。
-
-**課程內容涵蓋：**
-- 市集選品與定價策略
-- 攤位陳列與視覺吸客技巧
-- 現場話術與成交技巧
-- 常見踩坑與新手避雷指南
-
-**課程售價：NT$1,380（限時優惠）**
-
-[立即查看課程 →](https://www.pressplay.cc/link/C467946C)
-
+<div class="cta-box">
+<h3 style="color:#fff;margin-top:0;">出攤前，先把坑避開</h3>
+<p>免費領《市集擺攤新手避坑 30 頁指南》，留 email 或加 LINE 都能拿到。</p>
+<a href="/#newsletter">免費領取指南 →</a>
+<p style="margin-top:12px;"><a href="https://lin.ee/NHoDnkF" target="_blank" rel="noopener" style="background:#06C755;">加 LINE 領取</a></p>
+<hr style="border:none;border-top:1px solid rgba(255,255,255,0.2);margin:28px 0 20px;">
+<p>想把成本、定價、攤位動線一次學會：</p>
+<p><strong style="color:#fff;">市集擺攤｜從零開始到銷售破萬</strong>（2.5 小時、5 份試算表）</p>
+<a href="https://www.pressplay.cc/project/F84147CAF5C8D337BE254B5D3DFB7C62/about?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=market-stall-equipment-checklist" target="_blank" rel="noopener">看課程介紹 →</a>
 </div>
