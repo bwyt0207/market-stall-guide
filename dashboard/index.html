@@ -1,16 +1,340 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
+<meta name="robots" content="noindex,nofollow">
+<title>市集擺攤 成效 Dashboard</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>成效 Dashboard｜市集擺攤創業家 Ryan</title>
-<meta http-equiv="refresh" content="0; url=https://script.google.com/macros/s/AKfycbzYq6c5QHYr9G1b69hboZw8d0FzAZhkp0FdxoY1_FU1lLN3E6mdfS8MRd9mIIyccQ/exec">
-<script>location.replace("https://script.google.com/macros/s/AKfycbzYq6c5QHYr9G1b69hboZw8d0FzAZhkp0FdxoY1_FU1lLN3E6mdfS8MRd9mIIyccQ/exec");</script>
-<style>body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:sans-serif;text-align:center;}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root{--bg:#FAF6EF;--card:#fff;--line:#E8E0D4;--ink:#2B2622;--mute:#7A6F66;--brand:#C8553D;--green:#2F4B3C;--up:#2E7D4F;--down:#C0392B;
+--fb:#3B5BA5;--th:#2B2622;--gg:#E0A526;--ln:#2FA84F;--ig:#B5487A;--dr:#8C7B6B;--ot:#C9BFB3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Noto Sans TC",system-ui,-apple-system,"PingFang TC",sans-serif}
+.num{font-variant-numeric:tabular-nums}
+header{position:sticky;top:0;z-index:5;background:rgba(250,246,239,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar{max-width:1120px;margin:0 auto;padding:12px 20px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.brand{font-weight:700;font-size:17px;margin-right:auto}
+.brand small{display:block;font-weight:400;font-size:12px;color:var(--mute)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;background:#fff;overflow:hidden}
+.seg button{border:0;background:none;padding:6px 12px;font:inherit;font-size:13px;color:var(--mute);cursor:pointer}
+.seg button.on{background:var(--green);color:#fff}
+.upd{font-size:12px;color:var(--mute)} .upd.stale{color:var(--brand);font-weight:700}
+main{max-width:1120px;margin:0 auto;padding:16px 20px 48px}
+.summary{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:12px;padding:14px 16px;margin-bottom:16px}
+.grid{display:grid;gap:12px}
+.kpis{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-width:0}
+.kpi .lab{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:6px}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.kpi .val{font-size:28px;font-weight:700;line-height:1.25;margin-top:2px}
+.kpi .cmp{font-size:12px;color:var(--mute)} .up{color:var(--up)} .down{color:var(--down)}
+h2{font-size:16px;margin:28px 0 10px;display:flex;align-items:baseline;gap:8px} h2 small{font-weight:400;font-size:12px;color:var(--mute)}
+.funnel{display:flex;align-items:stretch;gap:0}
+.fstep{flex:1;text-align:center;padding:10px 6px}
+.fstep .v{font-size:24px;font-weight:700} .fstep .l{font-size:13px;color:var(--mute)}
+.farrow{display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:12px;color:var(--brand);font-weight:700;min-width:64px}
+.farrow:before{content:"→";font-size:20px;color:var(--line)}
+.note{font-size:12px;color:var(--mute);margin-top:6px}
+.charts{grid-template-columns:1fr 1fr}
+.chartbox{position:relative;height:240px}
+.empty{border:1.5px dashed var(--line);border-radius:10px;padding:22px 14px;text-align:center;color:var(--mute);font-size:13px}
+.tabs{display:flex;gap:6px;margin-bottom:10px}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 14px;font:inherit;font-size:13px;cursor:pointer}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-size:12px;color:var(--mute);font-weight:500;text-align:right;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap;cursor:pointer}
+th:first-child,th.l{text-align:left} td{padding:8px;border-bottom:1px solid #F2ECE3;text-align:right;vertical-align:top}
+td.l{text-align:left} td a{color:var(--ink);text-decoration:none} td a:hover{color:var(--brand)}
+tr.dim td{color:#B5ABA1}
+.tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;background:#F3EDE4;color:var(--mute);margin-left:6px;white-space:nowrap}
+.tag.wait{background:#FBEDE8;color:var(--brand)}
+.two{grid-template-columns:1fr 1fr}
+.foot{margin-top:28px;font-size:12px;color:var(--mute);text-align:center}
+.hide{display:none!important}
+.insight{border-left:4px solid var(--green)} .insight ul{margin:6px 0 0;padding-left:20px} .insight li{margin:4px 0} .insight .t{font-weight:700;font-size:14px}
+@media (max-width:760px){
+  .bar{padding:10px 14px}.brand{width:100%}
+  main{padding:12px 14px 40px}
+  .kpis{grid-template-columns:1fr 1fr}.kpi .val{font-size:24px}
+  .charts,.two{grid-template-columns:1fr}.chartbox{height:200px}
+  .funnel{flex-direction:column}.farrow{flex-direction:row;gap:6px;min-height:28px}.farrow:before{content:"↓"}
+  table.rank thead{display:none} table.rank tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}
+  table.rank td{display:inline-block;border:0;padding:0 10px 0 0;font-size:13px}
+  table.rank td.l{display:block;font-size:14px;padding-bottom:4px}
+  table.rank td.l a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  table.rank td.opt{display:none} table.rank td[data-k]:before{content:attr(data-k) " ";color:var(--mute)}
+}
+</style>
 </head>
 <body>
-<p>正在前往成效 Dashboard…</p>
-<p><a href="https://script.google.com/macros/s/AKfycbzYq6c5QHYr9G1b69hboZw8d0FzAZhkp0FdxoY1_FU1lLN3E6mdfS8MRd9mIIyccQ/exec">沒有自動跳轉請點這裡</a></p>
+<header><div class="bar">
+  <div class="brand">市集擺攤創業家 Ryan｜成效 Dashboard<small>課程・FB・Threads・marketlife101.com</small></div>
+  <div class="seg" id="period"><button data-v="7" class="on">7 天</button><button data-v="28">28 天</button><button data-v="90">90 天</button></div>
+  <div class="seg" id="plat"><button data-v="all" class="on">全部</button><button data-v="course">課程</button><button data-v="fb">FB</button><button data-v="th">Threads</button><button data-v="web">網站</button></div>
+  <span class="upd" id="upd">讀取中…</span>
+</div></header>
+<main>
+  <div class="summary" id="summary">讀取資料中…</div>
+  <div class="grid kpis" id="kpis"></div>
+
+  <section data-p="all course">
+    <h2>課程銷售 <small>PressPlay 課程頁訪客 → 下單</small></h2>
+    <div class="card"><div class="funnel" id="cfunnel"></div>
+    <div class="note" id="cnote"></div></div>
+    <div class="grid charts" style="margin-top:12px">
+      <div class="card"><div style="font-size:13px;color:var(--mute)">每日課程頁訪客與訂單</div><div class="chartbox" id="c5w"><canvas id="c5"></canvas></div></div>
+      <div class="card"><div style="font-size:13px;color:var(--mute)">課程頁訪客從哪裡來（GA4）</div><div class="chartbox" id="c6w"><canvas id="c6"></canvas></div></div>
+    </div>
+  </section>
+
+  <section data-p="all web">
+    <h2>漏斗 <small>貼文被看到 → 點進網站 → 訂閱指南</small></h2>
+    <div class="card"><div class="funnel" id="funnel"></div>
+    <div class="note">GA4 只分得出流量來自哪個平台，分不出是哪一篇貼文帶來的。<span id="subnote">「訂閱」＝感謝頁 /thanks/ 被瀏覽的次數。</span></div></div>
+  </section>
+
+  <section data-p="all web">
+    <h2>網站流量與訂閱</h2>
+    <div class="grid charts">
+      <div class="card"><div style="font-size:13px;color:var(--mute)">每日工作階段（依來源）</div><div class="chartbox" id="c1w"><canvas id="c1"></canvas></div></div>
+      <div class="card"><div style="font-size:13px;color:var(--mute)">每日新訂閱</div><div class="chartbox" id="c2w"><canvas id="c2"></canvas></div></div>
+    </div>
+  </section>
+
+  <section data-p="all fb th">
+    <h2>貼文排行 <small>點欄位標題可換排序</small></h2>
+    <div class="card">
+      <div class="tabs" id="rtabs"><button data-v="fb" class="on">FB</button><button data-v="th">Threads</button></div>
+      <div id="rank"></div>
+    </div>
+  </section>
+
+  <section data-p="all fb th">
+    <h2>哪種內容表現好 <small>下一篇該多寫哪種</small></h2>
+    <div class="grid charts">
+      <div class="card" data-p="all fb"><div style="font-size:13px;color:var(--mute)">FB 各類型平均點擊率</div><div class="chartbox" id="c3w"><canvas id="c3"></canvas></div></div>
+      <div class="card" data-p="all th"><div style="font-size:13px;color:var(--mute)">Threads 各子主題平均瀏覽</div><div class="chartbox" id="c4w"><canvas id="c4"></canvas></div></div>
+    </div>
+  </section>
+
+  <section data-p="all web">
+    <h2>熱門頁面</h2>
+    <div class="card insight" id="pinsight"></div>
+    <div class="card" id="pages" style="margin-top:12px"></div>
+  </section>
+
+  <div class="foot" id="foot"></div>
+</main>
+<script>
+const COLORS={FB:'#3B5BA5',Threads:'#2B2622','Google 搜尋':'#E0A526',LINE:'#2FA84F',IG:'#B5487A','直接':'#8C7B6B','其他':'#C9BFB3'};
+const SRC_ORDER=['FB','Threads','IG','LINE','Google 搜尋','直接','其他'];
+let D=null,N=7,PLAT='all',RTAB='fb',SORT={fb:'clicks',th:'views'},charts={};
+const $=s=>document.querySelector(s);
+const fmt=n=>n==null?'—':Number(n).toLocaleString('zh-TW',{maximumFractionDigits:0});
+const pct=n=>n==null||!isFinite(n)?'—':(n*100).toFixed(1)+'%';
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function iso(d){const t=new Date(d.getTime()+8*3600e3);return t.toISOString().slice(0,10)}
+function today(){return iso(new Date())}
+function shift(s,n){const d=new Date(s+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)}
+function win(off){const end=shift(today(),-off*N);return [shift(end,-N+1),end]}
+const inW=(d,w)=>d>=w[0]&&d<=w[1];
+const sum=(a,f)=>a.reduce((s,x)=>s+(f(x)||0),0);
+const hasAny=(arr,w)=>arr.some(x=>inW(x.date,w));
+
+function metrics(w){
+  const web=D.webDaily.filter(x=>inW(x.date,w)), pages=D.webPages.filter(x=>inW(x.date,w));
+  const fb=D.fbPosts.filter(x=>inW(x.date,w)), th=D.threadsPosts.filter(x=>inW(x.date,w));
+  const thd=D.threadsDaily.filter(x=>inW(x.date,w)&&x.views!=null);
+  const fbReach=sum(fb,x=>x.reach), fbClicks=sum(fb,x=>x.clicks);
+  const KIT=(D.kitDaily||[]).length>0, kd=(D.kitDaily||[]).filter(x=>inW(x.date,w));
+  const sessions=sum(web,x=>x.sessions), subs=KIT?sum(kd,x=>x.confirmed):sum(pages.filter(p=>/^\/thanks/.test(p.path)),x=>x.views);
+  const social=sum(web.filter(x=>['FB','Threads','IG','LINE'].includes(x.src)),x=>x.sessions);
+  const follow=(arr)=>{const a=arr.filter(x=>inW(x.date,w)&&x.followers!=null).sort((p,q)=>p.date<q.date?-1:1);
+    if(a.length<2)return null;return a[a.length-1].followers-a[0].followers};
+  const co=(D.course||[]).filter(x=>inW(x.date,w)), cs=(D.courseSrc||[]).filter(x=>inW(x.date,w));
+  const cVis=sum(co,x=>x.visitors), cOrd=sum(co,x=>x.orders), cRev=sum(co,x=>x.revenue);
+  return {has:{web:hasAny(D.webDaily,w),course:hasAny(D.course||[],w),csrc:cs.length>0,fb:fb.length>0,th:thd.length>0||th.some(x=>x.views!=null)},
+    co,cs,cVis,cOrd,cRev,cRate:cVis?cOrd/cVis:null,
+    sessions,subs,conv:sessions?subs/sessions:null,fbReach,fbClicks,ctr:fbReach?fbClicks/fbReach:null,
+    thViews:thd.length?sum(thd,x=>x.views):sum(th,x=>x.views),social,
+    fbFollow:follow(D.fbDaily),thFollow:follow(D.threadsDaily),fbPosts:fb,thPosts:th,web,pages};
+}
+function cmp(cur,prev,ok,isRate){
+  if(!ok||prev==null||cur==null)return '<span>前期累積中</span>';
+  if(isRate){const d=(cur-prev)*100;return `<span class="${d>=0?'up':'down'}">${d>=0?'▲':'▼'} ${Math.abs(d).toFixed(1)} 個百分點</span> vs 前 ${N} 天`}
+  if(prev===0)return cur>0?'<span class="up">▲ 新增</span> vs 前 '+N+' 天':'與前 '+N+' 天持平';
+  const d=(cur-prev)/prev;return `<span class="${d>=0?'up':'down'}">${d>=0?'▲':'▼'} ${Math.abs(d*100).toFixed(0)}%</span> vs 前 ${N} 天`;
+}
+function renderKpis(c,p){
+  const k=[
+    ['course','課程頁訪客',c.cVis,p.cVis,c.has.course,p.has.course,'#E0A526'],
+    ['course','課程訂單',c.cOrd,p.cOrd,c.has.course,p.has.course,'#E0A526'],
+    ['course','課程營收',c.cRev,p.cRev,c.has.course,p.has.course,'#E0A526',0,'$'],
+    ['course','購買率',c.cRate,p.cRate,c.has.course,p.has.course,'#E0A526',1],
+    ['web','新訂閱',c.subs,p.subs,c.has.web,p.has.web,'var(--brand)'],
+    ['web','網站工作階段',c.sessions,p.sessions,c.has.web,p.has.web,'var(--green)'],
+    ['web','訂閱轉換率',c.conv,p.conv,c.has.web,p.has.web,'var(--brand)',1],
+    ['fb','FB 觀看人數',c.fbReach,p.fbReach,c.has.fb,p.has.fb,'var(--fb)'],
+    ['fb','FB 點擊率',c.ctr,p.ctr,c.has.fb,p.has.fb,'var(--fb)',1],
+    ['th','Threads 瀏覽',c.thViews,p.thViews,c.has.th,p.has.th,'var(--th)'],
+    ['fb','FB 粉絲淨增',c.fbFollow,p.fbFollow,c.fbFollow!=null,p.fbFollow!=null,'var(--fb)'],
+    ['th','Threads 粉絲淨增',c.thFollow,p.thFollow,c.thFollow!=null,p.thFollow!=null,'var(--th)'],
+  ];
+  $('#kpis').innerHTML=k.filter(x=>PLAT==='all'||x[0]===PLAT).map(([pl,l,v,pv,ok,pok,col,rate,pre])=>{
+    const val=!ok?'<span style="color:var(--mute);font-size:16px;font-weight:500">尚無資料</span>':rate?pct(v):((pre||'')+(l.includes('淨增')&&v>0?'+':'')+fmt(v));
+    return `<div class="card kpi"><div class="lab"><span class="dot" style="background:${col}"></span>${l}</div><div class="val num">${val}</div><div class="cmp">${ok?cmp(v,pv,pok,rate):'&nbsp;'}</div></div>`}).join('');
+}
+function renderFunnel(c){
+  const reach=c.fbReach+(c.thViews||0);
+  const W=c.has.web,r1=W&&reach?c.social/reach:null,r2=W&&c.sessions?c.subs/c.sessions:null;
+  $('#funnel').innerHTML=`<div class="fstep"><div class="v num">${fmt(reach)}</div><div class="l">FB 觀看人數＋Threads 瀏覽</div></div>
+  <div class="farrow">${pct(r1)}</div><div class="fstep"><div class="v num">${W?fmt(c.social):'—'}</div><div class="l">社群帶來的網站工作階段<br>（FB・Threads・IG・LINE）</div></div>
+  <div class="farrow">${pct(r2)}</div><div class="fstep"><div class="v num">${W?fmt(c.subs):'—'}</div><div class="l">新訂閱（全站工作階段 ${W?fmt(c.sessions):'—'}）</div></div>`;
+}
+function renderCourse(c,w){
+  if(!c.has.course){$('#cfunnel').innerHTML='<div class="empty" style="flex:1">PressPlay 課程數據還沒進來，每天中午會自動更新</div>';emptyBox('c5','還沒有課程數據');}
+  else{
+    $('#cfunnel').innerHTML=`<div class="fstep"><div class="v num">${fmt(c.cVis)}</div><div class="l">課程頁訪客</div></div>
+    <div class="farrow">${pct(c.cRate)}</div><div class="fstep"><div class="v num">${fmt(c.cOrd)}</div><div class="l">下單（營收 $${fmt(c.cRev)}）</div></div>
+    <div class="fstep"><div class="v num">${c.cOrd?fmt(c.cVis/c.cOrd):'—'}</div><div class="l">平均每幾位訪客成交 1 筆</div></div>`;
+    const ds=days(w),lab=ds.map(d=>d.slice(5).replace('-','/'));
+    const od=ds.map(d=>sum(c.co.filter(x=>x.date===d),x=>x.orders));
+    chart('c5',{type:'bar',data:{labels:lab,datasets:[
+      {type:'bar',label:'訪客',backgroundColor:'#E0A526',borderRadius:2,data:ds.map(d=>sum(c.co.filter(x=>x.date===d),x=>x.visitors)),yAxisID:'y'},
+      {type:'line',label:'訂單',borderColor:'#C8553D',backgroundColor:'#C8553D',pointRadius:6,pointStyle:'rectRot',showLine:false,data:od.map(v=>v||null),yAxisID:'y1'}]},
+      options:Object.assign(baseOpt(false),{scales:{x:{grid:{display:false},ticks:{font:{size:11},maxRotation:0,autoSkipPadding:8}},
+        y:{beginAtZero:true,grid:{color:'#F2ECE3'},ticks:{precision:0,font:{size:11}},title:{display:true,text:'訪客',font:{size:11}}},
+        y1:{beginAtZero:true,position:'right',grid:{display:false},ticks:{precision:0,font:{size:11}},suggestedMax:3,title:{display:true,text:'訂單',font:{size:11}}}}})});
+  }
+  if(!c.has.csrc)emptyBox('c6','課程頁 12/7 才裝上 GA4，從今天起累積，隔天開始看得到來源');
+  else{const by={};c.cs.forEach(x=>by[x.src]=(by[x.src]||0)+x.sessions);const ks=SRC_ORDER.filter(s=>by[s]);
+    chart('c6',{type:'bar',data:{labels:ks,datasets:[{label:'工作階段',data:ks.map(s=>by[s]),backgroundColor:ks.map(s=>COLORS[s]),borderRadius:4}]},
+      options:Object.assign(baseOpt(false),{indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{beginAtZero:true,ticks:{precision:0,font:{size:11}}},y:{grid:{display:false},ticks:{font:{size:11}}}}})});}
+  $('#cnote').textContent='訪客、訂單、營收來自 PressPlay 後台'+(D.courseUpdated?'（更新於 '+D.courseUpdated.slice(5).replace('-','/')+'）':'')+'。購買率＝訂單 ÷ 訪客。來源圖來自 GA4，只分得出平台，分不出哪一篇貼文。';
+}
+function emptyBox(id,msg){const w=$('#'+id+'w');if(charts[id]){charts[id].destroy();delete charts[id]}
+  w.innerHTML=`<div class="empty" style="height:100%;display:flex;align-items:center;justify-content:center">${msg}</div>`}
+function chart(id,cfg){const w=$('#'+id+'w');if(!w.querySelector('canvas'))w.innerHTML=`<canvas id="${id}"></canvas>`;
+  if(charts[id])charts[id].destroy();charts[id]=new Chart(document.getElementById(id),cfg)}
+const baseOpt=(stack,pctAxis)=>({responsive:true,maintainAspectRatio:false,animation:false,
+  plugins:{legend:{position:'bottom',labels:{boxWidth:10,font:{size:11}}},tooltip:{callbacks:pctAxis?{label:c=>c.dataset.label+'：'+pct(c.raw)}:{}}},
+  scales:{x:{stacked:stack,grid:{display:false},ticks:{font:{size:11},maxRotation:0,autoSkipPadding:8}},
+  y:{stacked:stack,beginAtZero:true,grid:{color:'#F2ECE3'},ticks:{font:{size:11},precision:0,callback:pctAxis?v=>(v*100).toFixed(0)+'%':undefined}}}});
+function days(w){const a=[];for(let d=w[0];d<=w[1];d=shift(d,1))a.push(d);return a}
+function renderCharts(c,w){
+  const ds=days(w),lab=ds.map(d=>d.slice(5).replace('-','/'));
+  if(!c.has.web){emptyBox('c1','網站數據還沒接上，GA4 權限開好後隔天就會出現');emptyBox('c2','網站數據還沒接上');}
+  else{
+    chart('c1',{type:'bar',data:{labels:lab,datasets:SRC_ORDER.filter(s=>c.web.some(x=>x.src===s)).map(s=>({label:s,backgroundColor:COLORS[s],borderRadius:2,
+      data:ds.map(d=>sum(c.web.filter(x=>x.date===d&&x.src===s),x=>x.sessions))}))},options:baseOpt(true)});
+    chart('c2',{type:'line',data:{labels:lab,datasets:[{label:'新訂閱',borderColor:'#C8553D',backgroundColor:'rgba(200,85,61,.12)',fill:true,cubicInterpolationMode:'monotone',pointRadius:N>28?0:3,
+      data:ds.map(d=>(D.kitDaily||[]).length?sum(D.kitDaily.filter(x=>x.date===d),x=>x.confirmed):sum(c.pages.filter(p=>p.date===d&&/^\/thanks/.test(p.path)),x=>x.views))}]},options:Object.assign(baseOpt(false),{plugins:{legend:{display:false}}})});
+  }
+  const fbT={};c.fbPosts.filter(p=>p.reach>=100).forEach(p=>{const t=p.type||'未分類';(fbT[t]=fbT[t]||{r:0,c:0,n:0});fbT[t].r+=p.reach;fbT[t].c+=p.clicks;fbT[t].n++});
+  const ft=Object.keys(fbT).sort((a,b)=>fbT[b].c/fbT[b].r-fbT[a].c/fbT[a].r);
+  if(!ft.length)emptyBox('c3',D.status.fb||D.fbPosts.length?'這段期間還沒有觀看人數 100 以上的 FB 貼文':'FB 數據還沒接上，粉專權杖設定好後隔天就會出現');
+  else chart('c3',{type:'bar',data:{labels:ft.map(t=>t+'（'+fbT[t].n+' 篇）'),datasets:[{label:'平均點擊率',backgroundColor:'#3B5BA5',borderRadius:4,data:ft.map(t=>fbT[t].c/fbT[t].r)}]},
+    options:Object.assign(baseOpt(false,true),{indexAxis:'y',plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>pct(c.raw)}}},
+    scales:{x:{beginAtZero:true,ticks:{callback:v=>(v*100).toFixed(1)+'%',font:{size:11}}},y:{grid:{display:false},ticks:{font:{size:11}}}}})});
+  const thS={};c.thPosts.filter(p=>p.views!=null).forEach(p=>{const t=p.sub||'未分類';(thS[t]=thS[t]||{v:0,n:0});thS[t].v+=p.views;thS[t].n++});
+  const st=Object.keys(thS).sort((a,b)=>thS[b].v/thS[b].n-thS[a].v/thS[a].n);
+  if(!st.length)emptyBox('c4','Threads 貼文發出 3 天後才會有瀏覽數據');
+  else chart('c4',{type:'bar',data:{labels:st.map(t=>t+'（'+thS[t].n+' 篇）'),datasets:[{label:'平均瀏覽',backgroundColor:'#2B2622',borderRadius:4,data:st.map(t=>Math.round(thS[t].v/thS[t].n))}]},
+    options:Object.assign(baseOpt(false),{indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{beginAtZero:true,ticks:{precision:0,font:{size:11}}},y:{grid:{display:false},ticks:{font:{size:11}}}}})});
+}
+function renderRank(c){
+  document.querySelectorAll('#rtabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===RTAB));
+  const box=$('#rank');
+  if(RTAB==='fb'){
+    if(!c.fbPosts.length){box.innerHTML=`<div class="empty">${D.status.fb?'這段期間沒有 FB 貼文':'FB 數據還沒接上，粉專權杖設定好後隔天就會出現'}</div>`;return}
+    const rows=c.fbPosts.map(p=>Object.assign({},p,{ctr:p.reach?p.clicks/p.reach:0,eng:p.reactions+p.comments+p.shares}));
+    const k=SORT.fb;rows.sort((a,b)=>k==='ctr'?((b.reach>=100)-(a.reach>=100))||b.ctr-a.ctr:b[k]-a[k]);
+    box.innerHTML=`<table class="rank"><thead><tr><th class="l">貼文</th><th data-s="reach">觀看人數</th><th data-s="clicks">點擊</th><th data-s="ctr">點擊率</th><th data-s="eng">互動</th><th class="l">日期</th></tr></thead><tbody>`+
+      rows.slice(0,10).map(p=>`<tr class="${p.reach<100?'dim':''}"><td class="l"><a href="${esc(p.url)}" target="_blank">${esc(p.title||'（無文字）')}</a>${p.type?'<span class="tag">'+esc(p.type)+'</span>':''}</td>
+      <td class="num" data-k="觀看">${fmt(p.reach)}</td><td class="num" data-k="點擊">${fmt(p.clicks)}</td><td class="num" data-k="點擊率">${p.reach>=100?pct(p.ctr):'—'}</td><td class="num" data-k="互動">${fmt(p.eng)}</td><td class="l opt">${p.date.slice(5)}</td></tr>`).join('')+
+      `</tbody></table><div class="note">觀看人數不到 100 的貼文標灰，不列入點擊率排名。</div>`;
+  }else{
+    if(!c.thPosts.length){box.innerHTML='<div class="empty">這段期間沒有 Threads 貼文</div>';return}
+    const rows=c.thPosts.map(p=>Object.assign({},p,{eng:p.likes+p.replies+p.reposts+p.shares})).map(p=>Object.assign(p,{er:p.views?p.eng/p.views:null}));
+    const k=SORT.th;rows.sort((a,b)=>((b.views!=null)-(a.views!=null))||((b[k]||0)-(a[k]||0)));
+    box.innerHTML=`<table class="rank"><thead><tr><th class="l">貼文</th><th data-s="views">瀏覽</th><th data-s="eng">互動</th><th data-s="er">互動率</th><th class="l">子主題</th><th class="l">日期</th></tr></thead><tbody>`+
+      rows.slice(0,10).map(p=>`<tr><td class="l"><a href="${esc(p.url)}" target="_blank">${esc(p.title)}</a>${p.views==null?'<span class="tag wait">待回填</span>':''}</td>
+      <td class="num" data-k="瀏覽">${fmt(p.views)}</td><td class="num" data-k="互動">${p.views==null?'—':fmt(p.eng)}</td><td class="num" data-k="互動率">${pct(p.er)}</td><td class="l opt">${esc(p.sub)}</td><td class="l opt">${p.date.slice(5)}</td></tr>`).join('')+
+      `</tbody></table><div class="note">Threads 貼文發出 3 天後回填一次數據；Threads 沒有點擊數。</div>`;
+  }
+  box.querySelectorAll('th[data-s]').forEach(th=>{if(th.dataset.s===SORT[RTAB])th.style.color='var(--ink)';th.onclick=()=>{SORT[RTAB]=th.dataset.s;renderRank(c)}});
+}
+const THEMES=[['成本與定價',/cost|pric|bookkeep|profit|money|zhuan-qian|side-hustle/],['選品',/products|sell|what-to-sell/],['新手入門',/guide-complete|first-time|how-to-choose|beginner|start/],['設備與陳列',/equipment|display|setup|checklist/],['報名與避坑',/permit|holiday|application|scam|rainy|psychology/]];
+const SLUG={'market-stall-cost':'擺攤成本','best-products-to-sell-at-market':'市集賣什麼','market-stall-guide-complete':'市集擺攤完整指南','market-stall-equipment-checklist':'設備清單','first-time-market-stall':'第一次擺攤','first-time-market-stall-guide':'第一次擺攤指南','how-to-choose-market-stall':'怎麼選市集','market-stall-pricing-guide':'擺攤定價攻略','market-stall-bookkeeping-guide':'擺攤記帳','holiday-market-stall-application':'節慶市集報名','bai-tan-zhuan-qian':'擺攤賺錢','market-stall-permit-guide':'擺攤許可','market-stall-scam-guide':'市集避雷','market-stall-display-tips':'攤位陳列技巧','market-stall-display-setup':'攤位陳列布置','market-stall-customer-psychology':'顧客心理','market-stall-rainy-day-guide':'雨天擺攤','market-stall-side-hustle':'擺攤副業'};
+const pname=k=>{const s=(k.split('/')[2]||k);return SLUG[s]||decodeURIComponent(s)};
+function theme(p){for(const [n,r] of THEMES)if(r.test(p))return n;return '其他'}
+function renderInsight(c){
+  const box=$('#pinsight');
+  if(!c.has.web){box.innerHTML='<div class="empty">網站數據還沒進來</div>';return}
+  const sumP=f=>sum(c.pages.filter(p=>f(p.path)),x=>x.views);
+  const total=sum(c.pages,x=>x.views), art=sumP(p=>/^\/articles\//.test(p)), course=sumP(p=>/^\/course/.test(p)), thanks=sumP(p=>/^\/thanks/.test(p));
+  const L=[];
+  if(total<100)L.push(`這段期間總瀏覽只有 <b>${fmt(total)}</b> 次，樣本還小，以下看方向就好，別急著下結論。`);
+  const m={};c.pages.filter(p=>/^\/articles\//.test(p.path)).forEach(p=>m[p.path]=(m[p.path]||0)+p.views);
+  const top=Object.keys(m).sort((a,b)=>m[b]-m[a]).slice(0,3);
+  if(top.length){
+    const share=art?sum(top,k=>m[k])/art:0;
+    L.push(`最多人看的文章是 ${top.map(k=>'「'+esc(pname(k))+'」'+fmt(m[k])+' 次').join('、')}，前三篇占文章總瀏覽的 <b>${pct(share)}</b>。這幾篇最值得放導流按鈕、也最適合拿來改寫成貼文。`);
+    const th={};Object.keys(m).forEach(k=>{const n=theme(k);th[n]=(th[n]||0)+m[k]});
+    const ts=Object.keys(th).sort((a,b)=>th[b]-th[a]);
+    L.push(`讀者最關心的主題是「<b>${ts[0]}</b>」（${pct(th[ts[0]]/art)}）`+(ts[1]?`，其次是「${ts[1]}」（${pct(th[ts[1]]/art)}）`:'')+`。下一篇文章或貼文優先寫這類題目。`);
+  }else L.push('這段期間沒有人看文章，流量都在首頁或其他頁面。');
+  if(art)L.push(course?`每 100 次文章瀏覽，只有 <b>${(course/art*100).toFixed(1)}</b> 次走到課程頁（課程頁 ${fmt(course)} 次）。`+(course/art<0.05?'比例偏低，文章到課程的導流要再加強。':'導流有在發揮作用。'):`文章有人看，但這段期間<b>沒有人走到課程頁</b>，文章裡的課程導流需要加強。`);
+  const ses=sum(c.web,x=>x.sessions);
+  if(ses)L.push(thanks?`感謝頁被看了 ${fmt(thanks)} 次，約等於每 100 個工作階段有 <b>${(thanks/ses*100).toFixed(1)}</b> 人訂閱電子報。`:'這段期間還沒有人走到感謝頁，也就是沒有新的電子報訂閱。');
+  const bySrc={};c.web.forEach(x=>bySrc[x.src]=(bySrc[x.src]||0)+x.sessions);
+  const src=Object.keys(bySrc).sort((a,b)=>bySrc[b]-bySrc[a]);
+  if(src.length)L.push(`流量主要來自 <b>${src[0]}</b>（${pct(bySrc[src[0]]/ses)}）`+(src[0]==='Google 搜尋'?'，代表 SEO 文章有在帶人進來':bySrc['Google 搜尋']?`，Google 搜尋占 ${pct(bySrc['Google 搜尋']/ses)}`:'，目前<b>沒有</b> Google 搜尋流量，SEO 還沒發揮作用')+'。');
+  box.innerHTML='<div class="t">白話解讀（依目前選的期間自動產生）</div><ul>'+L.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+}
+function renderPages(c){
+  if(!c.has.web){$('#pages').innerHTML='<div class="empty">網站數據還沒接上，GA4 權限開好後隔天就會出現</div>';return}
+  const m={};c.pages.forEach(p=>{(m[p.path]=m[p.path]||{v:0,s:0});m[p.path].v+=p.views;m[p.path].s+=p.sessions});
+  const top=Object.keys(m).sort((a,b)=>m[b].v-m[a].v).slice(0,10);
+  $('#pages').innerHTML=`<table><thead><tr><th class="l">頁面</th><th>瀏覽量</th><th>工作階段</th></tr></thead><tbody>`+
+    top.map(p=>`<tr><td class="l"><a href="https://www.marketlife101.com${esc(p)}" target="_blank">${esc(decodeURIComponent(p))}</a></td><td class="num">${fmt(m[p].v)}</td><td class="num">${fmt(m[p].s)}</td></tr>`).join('')+'</tbody></table>';
+}
+function renderSummary(c,p){
+  const parts=[];
+  if(c.has.course)parts.push(`課程頁近 ${N} 天 <b>${fmt(c.cVis)}</b> 位訪客、成交 <b>${fmt(c.cOrd)}</b> 筆`+(c.cVis?`，購買率 <b>${pct(c.cRate)}</b>`:''));
+  if(c.has.web){parts.push(`近 ${N} 天新增訂閱 <b>${fmt(c.subs)}</b>`+(p.has.web&&p.subs!=null?`（前期 ${fmt(p.subs)}）`:''));
+    const bySrc={};c.web.forEach(x=>bySrc[x.src]=(bySrc[x.src]||0)+x.sessions);const top=Object.keys(bySrc).sort((a,b)=>bySrc[b]-bySrc[a])[0];
+    if(top)parts.push(`網站流量最多來自 <b>${top}</b>（${fmt(bySrc[top])} 次工作階段）`)}
+  const bf=c.fbPosts.slice().sort((a,b)=>b.clicks-a.clicks)[0];if(bf&&bf.clicks)parts.push(`FB 點擊最多的是〈${esc(bf.title.slice(0,24))}〉${fmt(bf.clicks)} 次`);
+  const bt=c.thPosts.filter(x=>x.views!=null).sort((a,b)=>b.views-a.views)[0];if(bt)parts.push(`Threads 瀏覽最多的是〈${esc(String(bt.title).slice(0,24))}〉${fmt(bt.views)} 次`);
+  $('#summary').innerHTML=parts.length?parts.join('；')+'。':`近 ${N} 天的數據還在累積中。FB 和網站接上後，這裡會用一句話告訴你重點。`;
+}
+function renderUpd(){
+  const u=D.updated?new Date(D.updated):null,el=$('#upd');
+  if(!u){el.textContent='尚未收集過資料';el.className='upd stale';return}
+  const t=new Date(u.getTime()+8*3600e3).toISOString();
+  el.textContent='資料更新於 '+t.slice(5,10).replace('-','/')+' '+t.slice(11,16);
+  el.className='upd'+((Date.now()-u.getTime())>36*3600e3?' stale':'');
+  const miss=[];if(!D.status.fb)miss.push('FB');if(!D.status.ga4&&!D.webDaily.length)miss.push('網站 GA4');
+  $('#foot').innerHTML=(miss.length?'尚未接上：'+miss.join('、')+'。':'')+'社群與網站每天 13:30 自動更新，課程數據每天中午更新。FB 貼文只追蹤近 28 天。';
+}
+function render(){
+  const w=win(0),pw=win(1),c=metrics(w),p=metrics(pw);
+  document.querySelectorAll('section,[data-p]').forEach(s=>{const ps=(s.dataset.p||'all').split(' ');s.classList.toggle('hide',PLAT!=='all'&&!ps.includes(PLAT))});
+  renderSummary(c,p);renderKpis(c,p);renderCourse(c,w);
+  if((D.kitDaily||[]).length)$('#subnote').textContent='「訂閱」＝Kit 裡已確認的電子報訂閱者（依加入日期），目前累計 '+fmt(D.kitTotal)+' 位。';renderFunnel(c);renderCharts(c,w);renderRank(c);renderInsight(c);renderPages(c);renderUpd();
+  if(N===90&&PLAT!=='web'&&PLAT!=='th')$('#foot').innerHTML+=' 選 90 天時，FB 只會有近 28 天的貼文。';
+}
+function seg(id,fn){document.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#'+id+' button').forEach(x=>x.classList.remove('on'));b.classList.add('on');fn(b.dataset.v);render()})}
+seg('period',v=>N=+v);seg('plat',v=>{PLAT=v;if(v==='fb'||v==='th')RTAB=v});
+document.querySelectorAll('#rtabs button').forEach(b=>b.onclick=()=>{RTAB=b.dataset.v;render()});
+function load(json){D=typeof json==='string'?JSON.parse(json):json;render()}
+if(window.google&&google.script&&google.script.run)google.script.run.withSuccessHandler(load).withFailureHandler(e=>{$('#summary').textContent='讀取失敗：'+e.message}).getDashboardData();
+else if(window.MOCK)load(window.MOCK);
+else fetch('https://script.google.com/macros/s/AKfycbzYq6c5QHYr9G1b69hboZw8d0FzAZhkp0FdxoY1_FU1lLN3E6mdfS8MRd9mIIyccQ/exec?api=1',{credentials:'omit'}).then(r=>r.text()).then(load).catch(e=>{$('#summary').textContent='讀取失敗，請重新整理：'+e.message});
+</script>
 </body>
 </html>
